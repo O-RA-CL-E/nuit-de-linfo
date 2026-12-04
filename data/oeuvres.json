@@ -1,0 +1,200 @@
+[
+  {
+    "nomCadre": "EXPO_HALL_C1",
+    "salle": "hall",
+    "titre": "Plan du musée",
+    "année": "2006-2046",
+    "description": "Bienvenue au Musée des réussites de l'Humanité. En entrant dans le grand hall, les années de rupture (2006-2023) sont à droite, dans les salles 5 et 4, et le futur est à gauche, dans les salles 1 et 2. Le présent (2024-2026) occupe la salle 3, au fond, que l'on rejoint par les salles 2 ou 4.",
+    "image": "images/oeuvres/hall-plan-du-musee.webp",
+    "credit": "Illustration originale du musée · CC0 1.0 · créée pour ce musée"
+  },
+  {
+    "nomCadre": "EXPO_HALL_C2",
+    "salle": "hall",
+    "titre": "Trois époques",
+    "année": "2006-2046",
+    "description": "Le musée se parcourt en trois époques : les années de rupture (2006-2023), le présent (2024-2026), marqué par l'essor de l'intelligence artificielle, et le futur, avec des anticipations à l'horizon 2046. Chaque époque a sa salle et sa propre ambiance, des couleurs chaudes des années 2000 aux néons du futur.",
+    "image": "images/oeuvres/hall-trois-epoques.webp",
+    "credit": "Illustration originale du musée · CC0 1.0 · créée pour ce musée"
+  },
+  {
+    "nomCadre": "EXPO_HALL_C3",
+    "salle": "hall",
+    "titre": "Frise 2006 → 2046",
+    "année": "2006-2046",
+    "description": "Cette frise résume les quarante années couvertes par le musée, de 2006 à 2046. Elle part des années de rupture, passe par les avancées de l'intelligence artificielle des années 2024-2026 et se termine par les anticipations de 2046. Les œuvres de chaque époque sont exposées dans les salles qui entourent le grand hall.",
+    "image": "images/oeuvres/hall-frise-2006-2046.webp",
+    "credit": "Illustration originale du musée · CC0 1.0 · créée pour ce musée"
+  },
+  {
+    "nomCadre": "EXPO_S5_C3",
+    "salle": "origines",
+    "titre": "L'iPhone et la révolution du smartphone",
+    "année": "2007",
+    "description": "Présenté par Apple en janvier 2007 et commercialisé en juin aux États-Unis, l'iPhone réunit téléphone, baladeur et accès à Internet dans un appareil piloté au doigt sur un écran tactile multipoint. Avec l'ouverture de l'App Store en 2008, le smartphone devient une plateforme d'applications. En quelques années, il transforme la communication, la photographie et l'accès à l'information.",
+    "image": "images/oeuvres/2007-iphone.webp",
+    "credit": "Carl Berkeley · CC BY-SA 2.0 · https://commons.wikimedia.org/wiki/File:IPhone_First_Generation_8GB_(3677961514).jpg"
+  },
+  {
+    "nomCadre": "EXPO_S5_C4",
+    "salle": "origines",
+    "titre": "Bitcoin et la blockchain",
+    "année": "2008",
+    "description": "En octobre 2008, une personne ou un groupe signant Satoshi Nakamoto publie la description de Bitcoin, une monnaie numérique qui fonctionne sans banque centrale ni intermédiaire. Les transactions sont inscrites dans une blockchain, un registre public partagé entre des milliers d'ordinateurs et très difficile à falsifier. Le réseau démarre en janvier 2009 ; la blockchain inspire ensuite de nombreux usages, mais sa consommation d'énergie fait débat.",
+    "image": "images/oeuvres/2008-bitcoin-blockchain.webp",
+    "credit": "Steve Jurvetson · CC BY 2.0 · https://commons.wikimedia.org/wiki/File:Casascius_coin.jpg"
+  },
+  {
+    "nomCadre": "EXPO_S5_C1",
+    "salle": "origines",
+    "titre": "Découverte du boson de Higgs au CERN",
+    "année": "2012",
+    "description": "Le 4 juillet 2012, les expériences ATLAS et CMS du CERN, près de Genève, annoncent la découverte d'une nouvelle particule compatible avec le boson de Higgs, grâce au Grand collisionneur de hadrons (LHC). Prédit dès 1964, ce boson est lié au mécanisme qui donne leur masse aux particules élémentaires. François Englert et Peter Higgs reçoivent le prix Nobel de physique 2013 pour cette prédiction.",
+    "image": "images/oeuvres/2012-boson-de-higgs.webp",
+    "credit": "CMS Collaboration, Thomas McCauley, Lucas Taylor (CERN) · CC BY 4.0 · https://commons.wikimedia.org/wiki/File:CMS-PHO-EVENTS-2012-007-1.png"
+  },
+  {
+    "nomCadre": "EXPO_S5_C2",
+    "salle": "origines",
+    "titre": "CRISPR-Cas9, les ciseaux génétiques",
+    "année": "2012",
+    "description": "En 2012, Emmanuelle Charpentier et Jennifer Doudna montrent que CRISPR-Cas9, un mécanisme de défense des bactéries contre les virus, peut être programmé pour couper l'ADN à un endroit précis. Ces « ciseaux génétiques » permettent de modifier un gène de façon simple et peu coûteuse, en laboratoire puis en médecine. Les deux chercheuses reçoivent le prix Nobel de chimie 2020.",
+    "image": "images/oeuvres/2012-crispr-cas9.webp",
+    "credit": "Cas9 wiki project · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Cas9_Anders_DNA_bound_structure.png"
+  },
+  {
+    "nomCadre": "EXPO_S4_C1",
+    "salle": "origines",
+    "titre": "Premier atterrissage d'une fusée réutilisable, Falcon 9",
+    "année": "2015",
+    "description": "Le 21 décembre 2015, après avoir mis en orbite onze satellites ORBCOMM, le premier étage d'une fusée Falcon 9 de SpaceX revient se poser à la verticale à Cap Canaveral, en Floride. C'est la première fois que l'étage principal d'une fusée orbitale atterrit après un lancement. La réutilisation des lanceurs contribue ensuite à faire baisser le coût d'accès à l'espace.",
+    "image": "images/oeuvres/2015-falcon-9-atterrissage.webp",
+    "credit": "SpaceX · CC0 1.0 · https://commons.wikimedia.org/wiki/File:ORBCOMM-2_First-Stage_Landing_(23271687254).jpg"
+  },
+  {
+    "nomCadre": "EXPO_S4_C2",
+    "salle": "origines",
+    "titre": "Première image d'un trou noir, Event Horizon Telescope",
+    "année": "2019",
+    "description": "Le 10 avril 2019, la collaboration Event Horizon Telescope dévoile la première image d'un trou noir, celui du cœur de la galaxie M87, à environ 55 millions d'années-lumière. Pour l'obtenir, huit radiotélescopes répartis sur la planète ont été combinés en un télescope virtuel de la taille de la Terre. L'anneau lumineux entoure l'« ombre » de ce trou noir, dont la masse vaut environ 6,5 milliards de fois celle du Soleil.",
+    "image": "images/oeuvres/2019-trou-noir-m87.webp",
+    "credit": "Event Horizon Telescope Collaboration (ESO) · CC BY 4.0 · https://commons.wikimedia.org/wiki/File:Black_hole_-_Messier_87_crop_max_res.jpg"
+  },
+  {
+    "nomCadre": "EXPO_S4_C4",
+    "salle": "origines",
+    "titre": "Vaccins à ARN messager",
+    "année": "2020",
+    "description": "Fin 2020, les premiers vaccins à ARN messager contre la COVID-19 sont autorisés, moins d'un an après l'identification du virus. Ils apportent à nos cellules les instructions pour fabriquer une protéine du virus, ce qui entraîne le système immunitaire à le reconnaître. Katalin Karikó et Drew Weissman reçoivent le prix Nobel de médecine 2023 pour leurs découvertes sur l'ARN messager, qui ont rendu ces vaccins possibles.",
+    "image": "images/oeuvres/2020-vaccins-arn-messager.webp",
+    "credit": "Spencerbdavis · CC BY 4.0 · https://commons.wikimedia.org/wiki/File:Solo-mrna-vaccine-5.jpg"
+  },
+  {
+    "nomCadre": "EXPO_S4_C3",
+    "salle": "origines",
+    "titre": "Télescope spatial James Webb",
+    "année": "2021-2022",
+    "description": "Lancé le 25 décembre 2021 depuis Kourou, en Guyane, le télescope spatial James Webb de la NASA, de l'ESA et de l'Agence spatiale canadienne observe l'Univers dans l'infrarouge, à 1,5 million de kilomètres de la Terre. Ses premières images sont publiées en juillet 2022. Ce « premier champ profond » montre des milliers de galaxies, dont la lumière de certaines a voyagé plus de 13 milliards d'années.",
+    "image": "images/oeuvres/2022-telescope-james-webb.webp",
+    "credit": "NASA, ESA, CSA, STScI · Domaine public · https://commons.wikimedia.org/wiki/File:Webb%27s_First_Deep_Field.jpg"
+  },
+  {
+    "nomCadre": "EXPO_S3_C2",
+    "salle": "present",
+    "titre": "L'IA générative et les agents IA au quotidien",
+    "année": "2024-2026",
+    "description": "Des modèles d'intelligence artificielle générative produisent du texte, des images, du code ou de la voix à partir d'une simple demande en langage courant. Entre 2024 et 2026, ils deviennent des « agents » capables d'enchaîner des tâches : chercher des informations, utiliser des logiciels, écrire et corriger des programmes. Ils s'installent au travail, dans les études et au quotidien, tout en posant des questions de fiabilité, d'énergie et d'emploi.",
+    "image": "images/oeuvres/2024-2026-ia-generative-agents.webp",
+    "credit": "Illustration originale du musée · CC0 1.0 · créée pour ce musée"
+  },
+  {
+    "nomCadre": "EXPO_S3_C3",
+    "salle": "present",
+    "titre": "AlphaFold : l'IA prédit la structure des protéines",
+    "année": "2024",
+    "description": "Le programme AlphaFold, développé par Google DeepMind, prédit la forme en trois dimensions d'une protéine à partir de la suite de ses acides aminés, un problème resté ouvert pendant environ cinquante ans. Le prix Nobel de chimie 2024 récompense Demis Hassabis et John Jumper pour cette prédiction, ainsi que David Baker pour la conception de protéines nouvelles. Ces outils accélèrent la recherche de médicaments et d'enzymes.",
+    "image": "images/oeuvres/2024-alphafold.webp",
+    "credit": "Illustration originale du musée · CC0 1.0 · créée pour ce musée"
+  },
+  {
+    "nomCadre": "EXPO_S3_C1",
+    "salle": "present",
+    "titre": "Les réseaux de neurones artificiels récompensés",
+    "année": "2024",
+    "description": "Le prix Nobel de physique 2024 est attribué à John Hopfield et Geoffrey Hinton pour des découvertes fondatrices qui permettent l'apprentissage automatique avec des réseaux de neurones artificiels. Dans les années 1980, ils ont conçu des modèles inspirés de la physique, comme le réseau de Hopfield et la machine de Boltzmann. Ces travaux sont à la base de l'IA actuelle.",
+    "image": "images/oeuvres/2024-reseaux-de-neurones.webp",
+    "credit": "Illustration originale du musée · CC0 1.0 · créée pour ce musée"
+  },
+  {
+    "nomCadre": "EXPO_S2_C4",
+    "salle": "futur",
+    "titre": "Première base habitée permanente sur Mars",
+    "année": "horizon 2040-2050",
+    "description": "Anticipation : une première base habitée en permanence sur Mars est envisagée par des agences spatiales et des entreprises, au plus tôt dans les années 2040. Il faudrait produire sur place eau, oxygène et carburant, et protéger les équipages des radiations pendant des mois. Le calendrier reste très incertain.",
+    "image": "images/oeuvres/2046-base-mars.webp",
+    "credit": "Illustration d'anticipation générée avec OpenAI · CC0 1.0 (droits éventuels sur le visuel) · créée pour ce musée"
+  },
+  {
+    "nomCadre": "EXPO_S2_C3",
+    "salle": "futur",
+    "titre": "Centrale à fusion qui alimente le réseau électrique",
+    "année": "horizon 2040-2050",
+    "description": "Anticipation : après le réacteur expérimental ITER, en construction en France, des prototypes de centrales doivent montrer que la fusion peut produire de l'électricité en continu. Les premiers raccordements au réseau sont espérés entre les années 2040 et 2050. La fusion promet une électricité sans émission de CO2 et avec peu de déchets à vie longue.",
+    "image": "images/oeuvres/2046-centrale-fusion.webp",
+    "credit": "Illustration d'anticipation générée avec OpenAI · CC0 1.0 (droits éventuels sur le visuel) · créée pour ce musée"
+  },
+  {
+    "nomCadre": "EXPO_S2_C2",
+    "salle": "futur",
+    "titre": "IA générale : une IA aussi polyvalente qu'un humain",
+    "année": "horizon 2030-2050 (très incertain)",
+    "description": "Anticipation : une IA générale serait aussi polyvalente qu'un humain, capable d'apprendre et de raisonner dans presque tous les domaines. Les estimations des chercheurs vont de la fin des années 2020 à bien après 2046, et certains doutent même qu'elle soit atteignable. Son arrivée poserait des questions majeures de contrôle, de travail et de partage des bénéfices.",
+    "image": "images/oeuvres/2046-ia-generale.webp",
+    "credit": "Illustration d'anticipation générée avec OpenAI · CC0 1.0 (droits éventuels sur le visuel) · créée pour ce musée"
+  },
+  {
+    "nomCadre": "EXPO_S2_C1",
+    "salle": "futur",
+    "titre": "Interfaces cerveau-machine grand public",
+    "année": "horizon 2035-2045",
+    "description": "Anticipation : des implants reliant le cerveau à un ordinateur pourraient devenir des dispositifs médicaux courants vers 2035-2045. Ils aideraient des personnes paralysées à se déplacer, à utiliser un ordinateur ou à retrouver la parole grâce à une voix de synthèse. Leur diffusion dépendra de leur sécurité à long terme et de la protection des données cérébrales.",
+    "image": "images/oeuvres/2046-interfaces-cerveau-machine.webp",
+    "credit": "Illustration d'anticipation générée avec OpenAI · CC0 1.0 (droits éventuels sur le visuel) · créée pour ce musée"
+  },
+  {
+    "nomCadre": "EXPO_S1_C2",
+    "salle": "futur",
+    "titre": "Organes imprimés en 3D et greffes sans liste d'attente",
+    "année": "horizon 2040-2050",
+    "description": "Anticipation : la bio-impression dépose couche par couche des cellules du patient pour fabriquer un tissu, et peut-être un jour un organe complet. Des greffes d'organes imprimés pourraient devenir possibles vers 2040-2050, réduisant les listes d'attente et les risques de rejet. Aujourd'hui, seuls des tissus simples ont pu être fabriqués, pas encore d'organe complet fonctionnel.",
+    "image": "images/oeuvres/2046-organes-imprimes.webp",
+    "credit": "Illustration d'anticipation générée avec OpenAI · CC0 1.0 (droits éventuels sur le visuel) · créée pour ce musée"
+  },
+  {
+    "nomCadre": "EXPO_S1_C1",
+    "salle": "futur",
+    "titre": "Ordinateur quantique tolérant aux erreurs",
+    "année": "horizon 2030-2040",
+    "description": "Anticipation : un ordinateur quantique tolérant aux erreurs corrigerait ses propres fautes en continu, ce qui lui permettrait de mener de longs calculs fiables. Plusieurs feuilles de route industrielles visent ce cap entre 2030 et 2040. Il pourrait simuler des molécules pour la chimie et les matériaux, mais aussi casser certains chiffrements utilisés aujourd'hui.",
+    "image": "images/oeuvres/2046-ordinateur-quantique.webp",
+    "credit": "Illustration d'anticipation générée avec OpenAI · CC0 1.0 (droits éventuels sur le visuel) · créée pour ce musée"
+  },
+  {
+    "nomCadre": "EXPO_S1_C3",
+    "salle": "futur",
+    "titre": "Capture du CO2 à l'échelle planétaire",
+    "année": "horizon 2040-2050",
+    "description": "Anticipation : pour atteindre la neutralité carbone vers 2050, la plupart des scénarios du GIEC prévoient aussi de retirer du CO2 de l'atmosphère, grâce aux forêts, aux sols ou à des usines de captage direct. Passer à plusieurs milliards de tonnes par an demanderait énormément d'énergie et de sites de stockage géologique. Ce retrait compléterait la baisse des émissions, sans pouvoir la remplacer.",
+    "image": "images/oeuvres/2046-capture-co2.webp",
+    "credit": "Illustration d'anticipation générée avec OpenAI · CC0 1.0 (droits éventuels sur le visuel) · créée pour ce musée"
+  },
+  {
+    "nomCadre": "EXPO_S1_C4",
+    "salle": "futur",
+    "titre": "Ralentissement du vieillissement : médecine de la longévité",
+    "année": "horizon 2040-2050",
+    "description": "Anticipation : des traitements pourraient ralentir certains mécanismes du vieillissement, comme l'accumulation de cellules dites sénescentes, et retarder plusieurs maladies liées à l'âge à la fois. Des essais cliniques sont en cours, mais aucun traitement n'a encore prouvé qu'il allongeait la durée de vie humaine. Un premier usage médical courant est parfois envisagé vers 2040.",
+    "image": "images/oeuvres/2046-medecine-longevite.webp",
+    "credit": "Illustration d'anticipation générée avec OpenAI · CC0 1.0 (droits éventuels sur le visuel) · créée pour ce musée"
+  }
+]

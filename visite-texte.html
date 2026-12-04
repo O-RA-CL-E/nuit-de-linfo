@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Visite en version texte — Musée des réussites de l'Humanité</title>
+  <meta name="description" content="Les salles et les œuvres du Musée des réussites de l'Humanité, en version texte accessible au clavier et au lecteur d'écran.">
+  <!-- Icône vide : évite que le navigateur demande /favicon.ico -->
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Page ouverte par double-clic (file://) : le navigateur bloque alors les modules JS
+       et la lecture de data/oeuvres.json. Script classique (pas un module) pour qu'il s'exécute quand même. -->
+  <script>
+    if (location.protocol === 'file:') {
+      document.addEventListener('DOMContentLoaded', function () {
+        document.getElementById('message-file').hidden = false;
+        document.getElementById('statut-visite').hidden = true;
+      });
+    }
+  </script>
+
+  <!-- Construit la liste des salles et des œuvres depuis data/oeuvres.json (mêmes données que la visite 3D) -->
+  <script type="module" src="js/visite-texte.js"></script>
+</head>
+<body class="page-texte">
+  <main>
+    <h1>Visite en version texte</h1>
+    <p>
+      Cette page présente les mêmes salles et les mêmes œuvres que la visite 3D, sous forme de texte.
+      En entrant dans le grand hall du musée, la salle « Aux origines » est à droite, la salle
+      « Le présent » au milieu, au fond, et la salle « Le futur » à gauche.
+    </p>
+
+    <!-- Affiché quand la page est ouverte directement depuis le disque (file://) -->
+    <div id="message-file" class="alerte" hidden>
+      <p>Les œuvres ne peuvent pas se charger quand la page est ouverte directement depuis le disque.</p>
+      <p>Dans le dossier du projet, lancez <code>python -m http.server 8000</code>,
+        puis ouvrez <code>http://localhost:8000/visite-texte.html</code> dans le navigateur.</p>
+    </div>
+
+    <!-- Message de chargement ou d'erreur, lu par les lecteurs d'écran -->
+    <p id="statut-visite" role="status">Chargement des œuvres…</p>
+
+    <!-- Sommaire : un lien par salle (rempli par js/visite-texte.js) -->
+    <nav class="sommaire" aria-labelledby="titre-sommaire" hidden>
+      <h2 id="titre-sommaire">Les salles</h2>
+      <ul id="liste-sommaire"></ul>
+    </nav>
+
+    <!-- Une section par salle (remplie par js/visite-texte.js) -->
+    <div id="salles"></div>
+
+    <p><a href="index.html">Retour à l'accueil</a></p>
+  </main>
+
+  <footer class="pied">
+    <nav aria-label="Informations légales">
+      <a href="mentions-legales.html">Mentions légales</a>
+      <a href="confidentialite.html">Politique de confidentialité</a>
+    </nav>
+  </footer>
+</body>
+</html>
