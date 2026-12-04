@@ -15,12 +15,19 @@
 //
 // N'utilise pas Three.js : utilisable depuis la visite 3D et depuis
 // l'accueil (index.html#cyber, lien de la version texte).
+//
+// Sauvegarde (RGPD / art. 82, voir confidentialite.html) : la progression
+// est gardée dans le localStorage (clé musee2046-cyber), seulement après
+// l'ouverture du défi, jamais envoyée au serveur. Elle expire 30 jours après
+// sa création (date « expire » stockée, non prolongée) et le bouton
+// « Effacer ma progression » la supprime.
 // =============================================================
 
 const $ = (id) => document.getElementById(id);
 
 const SEL = 'synapse2046:';
 const CLE_SAUVEGARDE = 'musee2046-cyber';
+const DUREE_SAUVEGARDE = 30 * 24 * 60 * 60 * 1000;   // 30 jours, en millisecondes
 const FLAG = 'NDI{SYN4PS3_R3ST4UR33}';
 
 // ---------- Les 3 verrous ----------
@@ -90,7 +97,7 @@ const VERROUS = [
     question: 'Mot de passe de restauration',
     attendu: '1a62bfce4625ab9e8fd03029dfb495c006fa1aec79054d39298b5d2a832500e6',
     indices: [
-      'Cette monnaie est née en 2008. Sa fiche est dans la salle « Aux origines », à droite en entrant dans le grand hall (ou dans la version texte de la visite).',
+      'Cette monnaie est née en 2008. Sa fiche est dans la salle « Les années de rupture », à droite en entrant dans le grand hall (ou dans la version texte de la visite).',
       'Son créateur signe « Satoshi Nakamoto ». Essaie son prénom comme clé dans le déchiffreur.',
     ],
     succes: 'Mot de passe accepté.',
@@ -103,27 +110,63 @@ const VERROUS = [
 let etat = nouvelEtat();
 let surFermeture = () => {};
 let minuterieChrono = null;
+let minuterieMessage = null;
 const ecouteursResolution = [];
 
+// expire : date (ms) après laquelle la sauvegarde est supprimée (fixée à la 1re sauvegarde)
 function nouvelEtat() {
-  return { verrou: 0, indices: [0, 0, 0], debut: null, fin: null };
+  return { verrou: 0, indices: [0, 0, 0], debut: null, fin: null, expire: null };
+}
+
+function supprimerSauvegarde() {
+  try {
+    localStorage.removeItem(CLE_SAUVEGARDE);
+  } catch (erreur) {
+    // localStorage indisponible : il n'y a rien à supprimer
+  }
 }
 
 function charger() {
   try {
     const sauvegarde = JSON.parse(localStorage.getItem(CLE_SAUVEGARDE));
-    if (sauvegarde && Number.isInteger(sauvegarde.verrou)) etat = { ...nouvelEtat(), ...sauvegarde };
+    if (!sauvegarde || !Number.isInteger(sauvegarde.verrou)) return;
+    // Sauvegarde d'avant l'expiration (sans champ « expire ») : 30 jours après le début du défi
+    let expire = sauvegarde.expire;
+    if (!Number.isFinite(expire)) {
+      expire = Number.isFinite(sauvegarde.debut) ? sauvegarde.debut + DUREE_SAUVEGARDE : Date.now() + DUREE_SAUVEGARDE;
+    }
+    if (Date.now() >= expire) {
+      supprimerSauvegarde();   // expirée : on l'efface et on repart de zéro
+      return;
+    }
+    etat = { ...nouvelEtat(), ...sauvegarde, expire };
   } catch (erreur) {
     // localStorage indisponible (navigation privée stricte…) : on garde l'état en mémoire
   }
 }
 
 function sauvegarder() {
+  // La date d'expiration est fixée à la première sauvegarde, puis n'est plus prolongée
+  if (etat.expire === null) etat.expire = Date.now() + DUREE_SAUVEGARDE;
   try {
     localStorage.setItem(CLE_SAUVEGARDE, JSON.stringify(etat));
   } catch (erreur) {
     // idem : pas grave, la progression reste en mémoire
   }
+}
+
+// Bouton « Effacer ma progression » : supprime la sauvegarde du navigateur.
+// Le défi reste ouvert au verrou 1 ; rien n'est réécrit tant qu'on ne demande
+// pas d'indice ou qu'on ne valide pas une réponse.
+function effacerProgression() {
+  supprimerSauvegarde();
+  etat = nouvelEtat();
+  etat.debut = Date.now();   // le chronomètre repart (en mémoire seulement)
+  afficher();
+  const message = $('cyber-message-effacement');
+  message.textContent = 'Progression effacée de ce navigateur. Le défi repart du verrou 1.';
+  clearTimeout(minuterieMessage);
+  minuterieMessage = setTimeout(() => { message.textContent = ''; }, 8000);
 }
 
 export function defiResolu() {
@@ -144,6 +187,7 @@ export function initCyber(options) {
   $('btn-cyber-recommencer').addEventListener('click', recommencer);
   $('form-cyber').addEventListener('submit', valider);
   $('btn-cyber-indice').addEventListener('click', donnerIndice);
+  $('btn-cyber-effacer').addEventListener('click', effacerProgression);
 }
 
 // texteFermer : libellé du bouton de sortie (« Retour au musée », « Retour à l'accueil »)

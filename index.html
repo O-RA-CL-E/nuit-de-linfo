@@ -201,8 +201,11 @@
 
       <div class="boutons">
         <button id="btn-cyber-fermer" class="bouton" type="button">Retour au musée</button>
+        <button id="btn-cyber-effacer" class="bouton bouton-secondaire" type="button">Effacer ma progression</button>
       </div>
-      <p class="discret">Progression enregistrée dans ce navigateur. <kbd>Échap</kbd> pour quitter.</p>
+      <!-- Confirmation de l'effacement, lue par les lecteurs d'écran (js/cyber.js) -->
+      <p id="cyber-message-effacement" role="status" aria-live="polite"></p>
+      <p class="discret">Progression enregistrée dans ce navigateur pendant 30 jours au plus. <kbd>Échap</kbd> pour quitter.</p>
     </section>
   </div>
 </body>
