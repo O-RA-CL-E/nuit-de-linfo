@@ -157,6 +157,7 @@ Puis ouvrir http://localhost:8000
 | [@kassimhanzouli1-pixel](https://github.com/kassimhanzouli1-pixel) | Site du musée, œuvres, version texte, Conforme by design |
 | [@marin-bs](https://github.com/marin-bs) | Mascotte Fluxy |
 | [@SkillIssue01](https://github.com/SkillIssue01) | Défi KPS — Le pingouin prend la page ! |
+| [@laniezgabriel](https://github.com/laniezgabriel) | Défi KPS — Le pingouin prend la page ! |
 
 ## Licences
 
