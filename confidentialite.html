@@ -12,8 +12,8 @@
   <!-- =============================================================
        Politique de confidentialité (RGPD, article 13 ; loi Informatique et
        Libertés, article 82). Décrit le site EN LIGNE https://claude-o.viewdns.net/
-       (branche site-musee), d'après l'audit du 4 décembre 2026.
-       Les passages [À COMPLÉTER] (balise <mark>) sont listés dans docs/a-completer.md.
+       (branche site-musee), d'après l'audit du 4 décembre 2026 et l'état réel du
+       serveur décrit par l'hébergeur (Caddy 2.6, logrotate, GoAccess).
        Les adresses en https:// sont de simples liens : rien n'est chargé depuis
        ces sites (CSP du serveur : default-src 'none').
        ============================================================= -->
@@ -25,8 +25,9 @@
     <ul>
       <li>Pas de compte, pas de formulaire, pas de cookie&nbsp;: le site ne vous demande aucune information.</li>
       <li>Tout vient de notre serveur&nbsp;: aucune police, aucun script, aucune image chargés depuis un autre site.</li>
-      <li>Le serveur tient un journal technique des visites, avec une adresse IP tronquée, gardé 1 mois&nbsp;;
-        il sert aussi à calculer des statistiques de fréquentation anonymes.</li>
+      <li>Le serveur tient un journal technique des visites, avec une adresse IP tronquée dès l'écriture,
+        conservé 30 jours&nbsp;; il sert aussi à calculer des statistiques de fréquentation agrégées,
+        conservées 750 jours au plus (moins de 25 mois).</li>
       <li>Seul le Cyber Escape Challenge enregistre quelque chose dans votre navigateur&nbsp;: votre progression,
         quand vous lancez le défi, pendant 30 jours au plus. Vous pouvez l'effacer à tout moment.</li>
       <li>Les boutons de partage sont de simples liens&nbsp;: aucun réseau social n'est contacté tant que vous ne cliquez pas.</li>
@@ -42,40 +43,44 @@
 
     <h2>Hébergement</h2>
     <ul>
-      <li><strong>Serveur</strong>&nbsp;: le site est auto-hébergé par un membre de l'équipe, sur un serveur
-        personnel situé en France, relié à Internet par une connexion Orange. Le serveur web est Caddy.
-        Le site en ligne correspond à la branche <code>site-musee</code> du projet, mise à jour automatiquement.</li>
-      <li><strong>Administration</strong>&nbsp;: le serveur est administré à distance par Tailscale, un réseau
-        privé (VPN WireGuard) réservé à l'administrateur et chiffré de bout en bout. Vos visites
-        <strong>ne passent pas</strong> par Tailscale&nbsp;: votre navigateur se connecte directement au serveur.
-        La société Tailscale Inc. ne voit que les informations techniques des appareils de l'administrateur
-        (clés publiques, adresses de connexion), jamais le contenu des échanges ni les données des visiteurs.</li>
+      <li><strong>Serveur</strong>&nbsp;: le site est auto-hébergé par un membre de l'équipe (voir les
+        <a href="mentions-legales.html">mentions légales</a>), dans un conteneur sur son serveur personnel situé en
+        France, relié à Internet par une connexion Orange. Le serveur web est Caddy, avec HTTPS (certificat
+        Let's Encrypt). Seul l'hébergeur administre ce serveur. Le site en ligne correspond à la branche
+        <code>site-musee</code> du projet.</li>
       <li><strong>Nom de domaine</strong>&nbsp;: l'adresse claude-o.viewdns.net est un nom de « DNS dynamique »
-        fourni par No-IP (Vitalwerks Internet Solutions, LLC, États-Unis). Quand votre appareil cherche
-        l'adresse du site, la question passe par votre résolveur DNS (celui de votre fournisseur d'accès, en
-        général) puis arrive aux serveurs de No-IP. No-IP voit alors l'adresse IP de ce <em>résolveur</em>
-        (pas la vôtre), le nom demandé et l'heure&nbsp;; certains résolveurs publics lui transmettent aussi le
-        début de votre adresse IP (option « ECS », sous-réseau tronqué). No-IP ne voit pas les pages que vous
-        consultez. Ces informations sont traitées aux États-Unis&nbsp;: c'est un <strong>transfert hors de
-        l'Union européenne</strong>. La politique de No-IP ne mentionne ni le Data Privacy Framework ni des
-        clauses contractuelles types (vérifié le 4 décembre 2026).</li>
+        fourni par No-IP (Vitalwerks Internet Solutions, LLC, États-Unis). Son rôle se limite à la résolution
+        DNS&nbsp;: quand votre appareil cherche l'adresse du site, la question passe par votre résolveur DNS
+        (en général celui de votre fournisseur d'accès) puis arrive aux serveurs de No-IP. No-IP voit alors, en
+        général, l'adresse IP de ce <em>résolveur</em> et non la vôtre, ainsi que le nom demandé et l'heure&nbsp;;
+        certains résolveurs publics lui transmettent aussi un sous-réseau tronqué de votre adresse (option
+        « ECS »). No-IP ne voit ni les pages consultées ni le contenu des échanges, qui vont directement de
+        votre navigateur à notre serveur.</li>
+      <li><strong>Transfert hors de l'Union européenne</strong>&nbsp;: ces informations DNS sont traitées par No-IP
+        aux États-Unis, <strong>sans garantie formelle</strong>&nbsp;: No-IP n'est pas certifié au Data Privacy
+        Framework (liste officielle consultée le 4 décembre 2026) et sa politique ne mentionne pas de clauses
+        contractuelles types.</li>
     </ul>
 
     <h2>Journaux du serveur</h2>
     <p>Comme tout serveur web, notre serveur enregistre un journal à chaque page ou fichier demandé&nbsp;:</p>
     <ul>
-      <li><strong>Données</strong>&nbsp;: adresse IP <strong>tronquée</strong> avant l'enregistrement (seuls les
-        16 premiers bits sont gardés pour IPv4, par exemple 192.168.12.34 devient 192.168.0.0, et les 32 premiers pour IPv6), date et
-        heure, page ou fichier demandé, code de réponse, navigateur et système (« user-agent »), page de
-        provenance (« referer »). Les en-têtes sensibles (cookies, identifiants) ne sont pas enregistrés.</li>
+      <li><strong>Données</strong>&nbsp;: adresse IP <strong>tronquée dès l'écriture</strong> (seuls les 16 premiers
+        bits sont gardés pour IPv4, par exemple 192.168.12.34 devient 192.168.0.0, et les 32 premiers pour IPv6)
+        et port source de la connexion, date et heure, méthode et adresse de la page ou du fichier demandé,
+        code de réponse, taille et durée de la réponse, paramètres techniques de la connexion chiffrée, en-têtes
+        envoyés par votre navigateur (notamment navigateur et système, ou « user-agent », langue préférée, page de
+        provenance, ou « referer »). Les en-têtes sensibles <code>Cookie</code>, <code>Authorization</code> et
+        <code>Proxy-Authorization</code> sont supprimés avant l'écriture.</li>
       <li><strong>Finalités</strong>&nbsp;: assurer la sécurité et le bon fonctionnement du site (détecter les
         attaques, diagnostiquer les pannes), puis produire des statistiques de fréquentation agrégées
         (voir « Mesure d'audience »). Aucune publicité, aucun profilage, aucun croisement avec d'autres données.</li>
       <li><strong>Base légale</strong>&nbsp;: intérêt légitime à sécuriser le site et à connaître sa
         fréquentation (RGPD, article 6, paragraphe 1, point f).</li>
-      <li><strong>Destinataire</strong>&nbsp;: l'administrateur du serveur uniquement.</li>
-      <li><strong>Durée de conservation</strong>&nbsp;: 1 mois, puis suppression automatique.</li>
-      <li><strong>Lieu</strong>&nbsp;: sur le réseau privé de l'hébergeur, en France. Aucun transfert hors de
+      <li><strong>Destinataire</strong>&nbsp;: l'hébergeur, administrateur du serveur, uniquement.</li>
+      <li><strong>Durée de conservation</strong>&nbsp;: 30 jours, puis suppression automatique (rotation
+        quotidienne).</li>
+      <li><strong>Lieu</strong>&nbsp;: sur le serveur de l'hébergeur, en France. Aucun transfert hors de
         l'Union européenne pour ces journaux.</li>
     </ul>
 
@@ -89,9 +94,11 @@
       <li><strong>Ce qui est produit</strong>&nbsp;: des chiffres agrégés uniquement (nombre de visites et de pages
         vues par jour, pages les plus consultées, types de navigateurs et de systèmes, sites de provenance).
         La liste des adresses IP n'est pas affichée.</li>
-      <li><strong>Accès</strong>&nbsp;: page de statistiques protégée par mot de passe, réservée à l'équipe.</li>
-      <li><strong>Durée de conservation</strong>&nbsp;: les journaux bruts sont gardés 1 mois&nbsp;; les
-        statistiques agrégées sont gardées 25 mois au plus, puis supprimées automatiquement.</li>
+      <li><strong>Accès</strong>&nbsp;: page de statistiques protégée par identifiant et mot de passe, réservée à
+        l'équipe.</li>
+      <li><strong>Durée de conservation</strong>&nbsp;: les journaux bruts sont gardés 30 jours&nbsp;; les
+        statistiques agrégées sont gardées 750 jours au plus (moins de 25 mois), puis supprimées
+        automatiquement.</li>
       <li><strong>Pourquoi aucun consentement</strong>&nbsp;: rien n'est lu ni écrit sur votre appareil pour cette
         mesure (l'article 82 de la loi Informatique et Libertés ne s'applique donc pas). Le traitement respecte
         en outre les conditions fixées par la CNIL pour la mesure d'audience sans consentement&nbsp;: finalité
@@ -174,7 +181,8 @@
       données qui vous concernent (RGPD, articles 15 à 21). Pour les exercer, écrivez à
       <a href="mailto:ethan.lafhaj@etu.univ-littoral.fr">ethan.lafhaj@etu.univ-littoral.fr</a>&nbsp;; une réponse vous est apportée dans un délai
       d'un mois. Cette adresse étudiante de l'Université du Littoral Côte d'Opale utilise la messagerie
-      Google Workspace&nbsp;: votre message peut être traité par Google, y compris hors de l'Union européenne.
+      Google Workspace&nbsp;: votre message peut être traité par Google, y compris hors de l'Union européenne
+      (Google LLC est certifié au Data Privacy Framework, liste officielle consultée le 4 décembre 2026).
       Les adresses IP étant tronquées, nous pourrons vous demander l'adresse IP et l'heure de vos visites
       pour retrouver les lignes vous concernant.
     </p>

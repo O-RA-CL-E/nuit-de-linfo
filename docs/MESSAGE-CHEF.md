@@ -1,5 +1,7 @@
 # Défi « Conforme by design » : 3 choses à faire de ton côté
 
+> ✅ **Fait le 4 décembre 2026** : merge, dispositif de mesure d'audience appliqué (voir `docs/mesure-audience.md` pour l'état réel), coordonnées remplies. Ce message est gardé pour l'historique.
+
 Tout le reste est prêt sur la branche `defi-conforme` (déjà à jour avec `site-musee`, donc sans conflit).
 
 ## 1. Merger `defi-conforme` dans `site-musee`
