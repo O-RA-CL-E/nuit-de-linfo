@@ -35,6 +35,15 @@ function creerOeuvre(oeuvre, numero) {
   if (oeuvre['année']) article.append(creer('p', oeuvre['année'], 'fiche-annee'));
   if (oeuvre.description) article.append(creer('p', oeuvre.description));
 
+  // Œuvre qui porte le Cyber Escape Challenge : même accès que dans la fiche 3D
+  if (oeuvre.defi === 'cyber') {
+    const alerte = creer('p', '⚠ Signal intrus détecté : les données cérébrales de cette exposition ont été chiffrées par NULL_PTR. ');
+    const lien = creer('a', 'Enquêter (Cyber Escape Challenge)');
+    lien.href = 'index.html#cyber';
+    alerte.append(lien);
+    article.append(alerte);
+  }
+
   li.append(article);
   return li;
 }

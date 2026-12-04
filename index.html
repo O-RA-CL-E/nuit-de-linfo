@@ -141,8 +141,69 @@
       <h2 id="fiche-titre"></h2>
       <p id="fiche-annee" class="fiche-annee"></p>
       <p id="fiche-description"></p>
+      <!-- Affiché seulement pour l'œuvre qui porte le Cyber Escape Challenge (js/ui.js) -->
+      <div id="fiche-defi" class="fiche-defi" hidden>
+        <p class="fiche-defi-alerte" data-texte="⚠ SIGNAL INTRUS DÉTECTÉ">⚠ SIGNAL INTRUS DÉTECTÉ</p>
+        <p>Les données cérébrales de cette exposition viennent d'être chiffrées par un groupe qui signe NULL_PTR.</p>
+        <p><kbd>Entrée</kbd> pour enquêter <span class="discret">(Cyber Escape Challenge)</span></p>
+      </div>
+      <p id="fiche-defi-resolu" class="fiche-defi-resolu" hidden>✓ Données cérébrales restaurées. Merci, agent.</p>
       <p class="discret"><kbd>E</kbd> ou <kbd>Échap</kbd> pour fermer</p>
     </article>
+  </div>
+
+  <!-- ===================== Cyber Escape Challenge (js/cyber.js) ===================== -->
+  <div id="cyber" class="ecran ecran-cyber" hidden>
+    <section class="panneau panneau-cyber" role="dialog" aria-modal="true" aria-labelledby="titre-cyber" tabindex="-1">
+      <header class="cyber-entete">
+        <p class="cyber-surtitre">Cyber Escape Challenge</p>
+        <h2 id="titre-cyber" data-texte="Opération Synapse">Opération Synapse</h2>
+        <p class="cyber-statut">
+          <span id="cyber-progression"></span>
+          · <span aria-label="Temps écoulé">⏱ <span id="cyber-chrono">00:00</span></span>
+        </p>
+        <ol id="cyber-voyants" class="cyber-voyants" aria-label="Verrous"></ol>
+      </header>
+
+      <!-- Verrou en cours -->
+      <div id="cyber-verrou">
+        <p id="cyber-categorie" class="cyber-categorie"></p>
+        <h3 id="cyber-titre-verrou"></h3>
+        <div id="cyber-enonce"></div>
+        <div id="cyber-artefact"></div>
+
+        <form id="form-cyber" class="form-cyber" autocomplete="off">
+          <label id="label-reponse-cyber" for="reponse-cyber"></label>
+          <div class="ligne-reponse">
+            <input id="reponse-cyber" type="text" spellcheck="false" autocapitalize="off">
+            <button class="bouton" type="submit">Valider</button>
+          </div>
+        </form>
+        <p id="cyber-retour" role="status"></p>
+
+        <ul id="cyber-indices" class="cyber-indices"></ul>
+        <button id="btn-cyber-indice" class="bouton bouton-secondaire" type="button">Indice</button>
+      </div>
+
+      <!-- Défi terminé -->
+      <div id="cyber-fin" hidden>
+        <p id="cyber-retour-fin" role="status"></p>
+        <h3>Données cérébrales restaurées</h3>
+        <p>
+          NULL_PTR est tracé, son jeton est révoqué et NEURO-ARCHIVE redémarre.
+          Les patients retrouvent l'usage de leurs implants.
+        </p>
+        <p class="cyber-flag-titre">Flag</p>
+        <p id="cyber-flag" class="cyber-flag"></p>
+        <p id="cyber-stats" class="discret"></p>
+        <button id="btn-cyber-recommencer" class="bouton bouton-secondaire" type="button">Recommencer le défi</button>
+      </div>
+
+      <div class="boutons">
+        <button id="btn-cyber-fermer" class="bouton" type="button">Retour au musée</button>
+      </div>
+      <p class="discret">Progression enregistrée dans ce navigateur. <kbd>Échap</kbd> pour quitter.</p>
+    </section>
   </div>
 </body>
 </html>

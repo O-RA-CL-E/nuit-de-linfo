@@ -39,6 +39,14 @@ export async function chargerOeuvres() {
   await Promise.all(poses);
 }
 
+// Nom du cadre de l'œuvre qui porte un défi (champ « defi » du JSON), ou null
+export function cadreDuDefi(defi) {
+  for (const oeuvre of oeuvresParCadre.values()) {
+    if (oeuvre.defi === defi) return oeuvre.nomCadre;
+  }
+  return null;
+}
+
 // Image locale si elle existe, sinon affiche générée dans le style de la salle
 async function habillerCadre(oeuvre) {
   if (oeuvre.image) {
