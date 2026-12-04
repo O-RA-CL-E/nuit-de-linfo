@@ -753,6 +753,7 @@ body[data-theme="futur"] #nom-salle::after {
 }
 
 /* =============================================================
+<<<<<<< HEAD
    Cyber Escape Challenge (js/cyber.js) — même look néon que la fiche du futur
    ============================================================= */
 
@@ -1061,3 +1062,118 @@ body[data-theme="futur"] #nom-salle::after {
 #cyber .boutons {
   margin-top: 1.5rem;
 }
+=======
+   Défi KPS — Le pingouin prend la page !
+   ============================================================= */
+
+body.pingu-actif {
+  overflow-x: hidden;
+}
+
+#btn-pingu-defi {
+  position: fixed;
+  bottom: 1.25rem;
+  right: 1.25rem;
+  z-index: 1000;
+  margin: 0;
+  padding: 0.6rem 1.1rem;
+  font-size: 0.95rem;
+  background: var(--fond-panneau);
+  border: 3px solid var(--or);
+  color: var(--or);
+  box-shadow: 4px 4px 0 #000;
+}
+
+#btn-pingu-defi:hover {
+  background: var(--or);
+  color: var(--fond);
+}
+
+#pingu-hud {
+  position: fixed;
+  top: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  background: var(--fond-panneau);
+  color: var(--texte);
+  border: 3px solid var(--or);
+  box-shadow: 4px 4px 0 #000;
+  padding: 0.6rem 1.2rem;
+  font-family: var(--police-texte);
+  font-size: 0.92rem;
+  text-align: center;
+  max-width: 92vw;
+}
+
+#pingu-hud strong {
+  color: var(--or-clair);
+  font-family: var(--police-titre);
+}
+
+#pingu-avatar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 34px;
+  height: 42px;
+  z-index: 999;
+  pointer-events: none;
+  filter: drop-shadow(3px 3px 0 rgba(0, 0, 0, 0.65));
+}
+
+/* Mise en valeur des balises HTML détournées comme éléments de gameplay */
+.pingu-dom-highlight {
+  outline: 2px dashed rgba(127, 212, 255, 0.55);
+  outline-offset: 3px;
+  transition: transform 0.15s ease;
+}
+
+.pingu-echelle-active {
+  outline: 2px dotted var(--or);
+  outline-offset: 4px;
+  background: rgba(232, 194, 90, 0.08);
+}
+
+/* Balises <kbd> transformées en artefacts à collecter */
+.pingu-artefact {
+  border-color: var(--focus);
+  color: var(--or-clair);
+  box-shadow: 0 0 8px rgba(127, 212, 255, 0.75);
+  animation: pinguPulse 0.9s infinite alternate;
+}
+
+.pingu-artefact-pris {
+  opacity: 0.35;
+  border-color: currentColor;
+  color: var(--texte-discret);
+  box-shadow: none;
+  animation: none;
+  text-decoration: line-through;
+}
+
+/* Quand Pingu a fini sa quête : #btn-entrer devient le portail final */
+.pingu-portail-pret {
+  background: var(--or-clair) !important;
+  border-color: #fff !important;
+  color: var(--fond) !important;
+  box-shadow: 0 0 18px var(--or-clair), 4px 4px 0 #000 !important;
+  animation: pinguPulse 0.7s infinite alternate;
+}
+
+@keyframes pinguPulse {
+  from { transform: scale(1); }
+  to { transform: scale(1.08); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pingu-artefact,
+  .pingu-portail-pret {
+    animation: none;
+  }
+
+  .pingu-dom-highlight {
+    transition: none;
+  }
+}
+>>>>>>> defi_pinguin
