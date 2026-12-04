@@ -38,7 +38,6 @@ ui.initUI({
   retourAccueil,
 });
 
-<<<<<<< HEAD
 initCyber({ surFermeture: quitterCyber });
 quandResolu(arreterSignal);
 
@@ -47,11 +46,9 @@ if (location.hash === '#cyber') {
   history.replaceState(null, '', location.pathname);
   lancerCyber('accueil');
 }
-=======
 // Initialisation du mini-jeu KPS sur l'écran d'accueil :
 // quand Pingu a collecté les touches et saute sur #btn-entrer, il lance entrer()
 initPingu(entrer);
->>>>>>> defi_pinguin
 
 // Sans souris (téléphone, tablette tactile) : la visite n'est pas proposée
 if (!window.matchMedia('(any-pointer: fine)').matches) {
