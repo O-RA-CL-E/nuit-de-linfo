@@ -1,0 +1,154 @@
+[
+  {
+    "nomCadre": "EXPO_S5_C3",
+    "salle": "origines",
+    "titre": "L'imprimerie à caractères mobiles",
+    "année": "vers 1450",
+    "description": "Vers 1450 à Mayence, Johannes Gutenberg met au point l'impression à caractères mobiles en métal, associée à une presse et à une encre adaptée. Sa Bible, achevée vers 1455, est l'un des premiers grands livres imprimés en Europe. Les livres deviennent plus nombreux et moins chers, ce qui accélère la diffusion des savoirs.",
+    "image": ""
+  },
+  {
+    "nomCadre": "EXPO_S5_C4",
+    "salle": "origines",
+    "titre": "Le vaccin",
+    "année": "1796",
+    "description": "En 1796, le médecin anglais Edward Jenner inocule à un enfant la vaccine, une maladie bénigne des vaches, puis montre qu'il est protégé contre la variole. Le mot « vaccin » vient d'ailleurs du latin vacca, la vache. Grâce à la vaccination, la variole a été déclarée éradiquée par l'OMS en 1980.",
+    "image": ""
+  },
+  {
+    "nomCadre": "EXPO_S5_C1",
+    "salle": "origines",
+    "titre": "La machine à vapeur et la révolution industrielle",
+    "année": "1769",
+    "description": "En 1769, l'ingénieur écossais James Watt fait breveter un condenseur séparé qui rend la machine à vapeur bien plus économe en charbon. Améliorée ensuite, elle fait tourner usines et mines, puis locomotives et navires. Elle est l'un des moteurs de la révolution industrielle, qui transforme le travail et les villes.",
+    "image": ""
+  },
+  {
+    "nomCadre": "EXPO_S5_C2",
+    "salle": "origines",
+    "titre": "La pénicilline, premier antibiotique",
+    "année": "1928",
+    "description": "En 1928 à Londres, Alexander Fleming remarque qu'une moisissure, Penicillium, empêche des bactéries de se développer dans une boîte de culture. Purifiée et produite en grande quantité dans les années 1940 grâce à Howard Florey et Ernst Chain, la pénicilline ouvre l'ère des antibiotiques. Des infections autrefois souvent mortelles deviennent soignables.",
+    "image": ""
+  },
+  {
+    "nomCadre": "EXPO_S4_C1",
+    "salle": "origines",
+    "titre": "La bombe atomique",
+    "année": "1945",
+    "description": "En juillet 1945, le projet Manhattan réalise au Nouveau-Mexique le premier essai d'une arme nucléaire. Les 6 et 9 août, les bombes larguées sur Hiroshima et Nagasaki font plus de 100 000 morts avant la fin de l'année. Cette arme a bouleversé l'ordre mondial et ouvert l'ère nucléaire, entre dissuasion et production d'électricité.",
+    "image": ""
+  },
+  {
+    "nomCadre": "EXPO_S4_C2",
+    "salle": "origines",
+    "titre": "Le transistor",
+    "année": "1947",
+    "description": "En décembre 1947, John Bardeen et Walter Brattain, dans l'équipe de William Shockley aux Bell Labs (États-Unis), font fonctionner le premier transistor. Ce petit composant, qui amplifie et commute le courant électrique, remplace peu à peu les encombrantes lampes à vide. Il est à la base de toute l'électronique moderne : une puce actuelle en contient des milliards.",
+    "image": ""
+  },
+  {
+    "nomCadre": "EXPO_S4_C4",
+    "salle": "origines",
+    "titre": "La structure de l'ADN",
+    "année": "1953",
+    "description": "En 1953, James Watson et Francis Crick proposent le modèle en double hélice de l'ADN, en s'appuyant notamment sur les clichés aux rayons X de Rosalind Franklin et sur les travaux de Maurice Wilkins. Cette structure explique comment l'information génétique est copiée et transmise d'une cellule à l'autre. Elle fonde la biologie moléculaire moderne.",
+    "image": ""
+  },
+  {
+    "nomCadre": "EXPO_S4_C3",
+    "salle": "origines",
+    "titre": "Les premiers pas sur la Lune",
+    "année": "1969",
+    "description": "Dans la nuit du 20 au 21 juillet 1969, Neil Armstrong puis Buzz Aldrin, de la mission américaine Apollo 11, marchent sur la Lune pendant que Michael Collins reste en orbite. Des centaines de millions de personnes suivent l'événement en direct à la télévision. Douze astronautes au total ont foulé le sol lunaire entre 1969 et 1972.",
+    "image": ""
+  },
+  {
+    "nomCadre": "EXPO_S3_C2",
+    "salle": "present",
+    "titre": "L'IA générative et les agents IA au quotidien",
+    "année": "2024-2026",
+    "description": "Des modèles d'intelligence artificielle générative produisent du texte, des images, du code ou de la voix à partir d'une simple demande en langage courant. Entre 2024 et 2026, ils deviennent des « agents » capables d'enchaîner des tâches : chercher des informations, utiliser des logiciels, écrire et corriger des programmes. Ils s'installent au travail, dans les études et au quotidien, tout en posant des questions de fiabilité, d'énergie et d'emploi.",
+    "image": ""
+  },
+  {
+    "nomCadre": "EXPO_S3_C3",
+    "salle": "present",
+    "titre": "AlphaFold : l'IA prédit la structure des protéines",
+    "année": "2024",
+    "description": "Le programme AlphaFold, développé par Google DeepMind, prédit la forme en trois dimensions d'une protéine à partir de la suite de ses acides aminés, un problème resté ouvert pendant environ cinquante ans. Le prix Nobel de chimie 2024 récompense Demis Hassabis et John Jumper pour cette prédiction, ainsi que David Baker pour la conception de protéines nouvelles. Ces outils accélèrent la recherche de médicaments et d'enzymes.",
+    "image": ""
+  },
+  {
+    "nomCadre": "EXPO_S3_C1",
+    "salle": "present",
+    "titre": "Les réseaux de neurones artificiels récompensés",
+    "année": "2024",
+    "description": "Le prix Nobel de physique 2024 est attribué à John Hopfield et Geoffrey Hinton pour des découvertes fondatrices qui permettent l'apprentissage automatique avec des réseaux de neurones artificiels. Dans les années 1980, ils ont conçu des modèles inspirés de la physique, comme le réseau de Hopfield et la machine de Boltzmann. Ces travaux sont à la base de l'IA actuelle.",
+    "image": ""
+  },
+  {
+    "nomCadre": "EXPO_S2_C4",
+    "salle": "futur",
+    "titre": "Première base habitée permanente sur Mars",
+    "année": "horizon 2040-2050",
+    "description": "Anticipation : une première base habitée en permanence sur Mars est envisagée par des agences spatiales et des entreprises, au plus tôt dans les années 2040. Il faudrait produire sur place eau, oxygène et carburant, et protéger les équipages des radiations pendant des mois. Le calendrier reste très incertain.",
+    "image": ""
+  },
+  {
+    "nomCadre": "EXPO_S2_C3",
+    "salle": "futur",
+    "titre": "Centrale à fusion qui alimente le réseau électrique",
+    "année": "horizon 2040-2050",
+    "description": "Anticipation : après le réacteur expérimental ITER, en construction en France, des prototypes de centrales doivent montrer que la fusion peut produire de l'électricité en continu. Les premiers raccordements au réseau sont espérés entre les années 2040 et 2050. La fusion promet une électricité sans émission de CO2 et avec peu de déchets à vie longue.",
+    "image": ""
+  },
+  {
+    "nomCadre": "EXPO_S2_C2",
+    "salle": "futur",
+    "titre": "IA générale : une IA aussi polyvalente qu'un humain",
+    "année": "horizon 2030-2050 (très incertain)",
+    "description": "Anticipation : une IA générale serait aussi polyvalente qu'un humain, capable d'apprendre et de raisonner dans presque tous les domaines. Les estimations des chercheurs vont de la fin des années 2020 à bien après 2046, et certains doutent même qu'elle soit atteignable. Son arrivée poserait des questions majeures de contrôle, de travail et de partage des bénéfices.",
+    "image": ""
+  },
+  {
+    "nomCadre": "EXPO_S2_C1",
+    "salle": "futur",
+    "titre": "Interfaces cerveau-machine grand public",
+    "année": "horizon 2035-2045",
+    "description": "Anticipation : des implants reliant le cerveau à un ordinateur pourraient devenir des dispositifs médicaux courants vers 2035-2045. Ils aideraient des personnes paralysées à se déplacer, à utiliser un ordinateur ou à retrouver la parole grâce à une voix de synthèse. Leur diffusion dépendra de leur sécurité à long terme et de la protection des données cérébrales.",
+    "image": ""
+  },
+  {
+    "nomCadre": "EXPO_S1_C2",
+    "salle": "futur",
+    "titre": "Organes imprimés en 3D et greffes sans liste d'attente",
+    "année": "horizon 2040-2050",
+    "description": "Anticipation : la bio-impression dépose couche par couche des cellules du patient pour fabriquer un tissu, et peut-être un jour un organe complet. Des greffes d'organes imprimés pourraient devenir possibles vers 2040-2050, réduisant les listes d'attente et les risques de rejet. Aujourd'hui, seuls des tissus simples ont pu être fabriqués, pas encore d'organe complet fonctionnel.",
+    "image": ""
+  },
+  {
+    "nomCadre": "EXPO_S1_C1",
+    "salle": "futur",
+    "titre": "Ordinateur quantique tolérant aux erreurs",
+    "année": "horizon 2030-2040",
+    "description": "Anticipation : un ordinateur quantique tolérant aux erreurs corrigerait ses propres fautes en continu, ce qui lui permettrait de mener de longs calculs fiables. Plusieurs feuilles de route industrielles visent ce cap entre 2030 et 2040. Il pourrait simuler des molécules pour la chimie et les matériaux, mais aussi casser certains chiffrements utilisés aujourd'hui.",
+    "image": ""
+  },
+  {
+    "nomCadre": "EXPO_S1_C3",
+    "salle": "futur",
+    "titre": "Capture du CO2 à l'échelle planétaire",
+    "année": "horizon 2040-2050",
+    "description": "Anticipation : pour atteindre la neutralité carbone vers 2050, la plupart des scénarios du GIEC prévoient aussi de retirer du CO2 de l'atmosphère, grâce aux forêts, aux sols ou à des usines de captage direct. Passer à plusieurs milliards de tonnes par an demanderait énormément d'énergie et de sites de stockage géologique. Ce retrait compléterait la baisse des émissions, sans pouvoir la remplacer.",
+    "image": ""
+  },
+  {
+    "nomCadre": "EXPO_S1_C4",
+    "salle": "futur",
+    "titre": "Ralentissement du vieillissement : médecine de la longévité",
+    "année": "horizon 2040-2050",
+    "description": "Anticipation : des traitements pourraient ralentir certains mécanismes du vieillissement, comme l'accumulation de cellules dites sénescentes, et retarder plusieurs maladies liées à l'âge à la fois. Des essais cliniques sont en cours, mais aucun traitement n'a encore prouvé qu'il allongeait la durée de vie humaine. Un premier usage médical courant est parfois envisagé vers 2040.",
+    "image": ""
+  }
+]

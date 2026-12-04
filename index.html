@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Musée des réussites de l'Humanité (2006-2046)</title>
+  <meta name="description" content="Visite 3D d'un musée flottant qui retrace les grandes réussites humaines de 2006 à 2046.">
+  <!-- Icône vide : évite que le navigateur demande /favicon.ico -->
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Page ouverte par double-clic (file://) : le navigateur bloque alors les modules JS
+       et le chargement des modèles. Script classique (pas un module) pour qu'il s'exécute quand même. -->
+  <script>
+    if (location.protocol === 'file:') {
+      document.addEventListener('DOMContentLoaded', function () {
+        document.getElementById('message-file').hidden = false;
+        document.getElementById('btn-entrer').hidden = true;
+      });
+    }
+  </script>
+
+  <!-- Three.js r187 copié en local dans vendor/three/ (licence MIT) : aucun CDN, aucune ressource tierce.
+       « three » et « three/addons/ » sont les noms utilisés dans README_INTEGRATION.md. -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three/build/three.module.js",
+        "three/addons/": "./vendor/three/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <!-- Le canvas 3D est ajouté au début du body par js/main.js -->
+
+  <!-- ===================== Écran d'accueil ===================== -->
+  <div id="accueil" class="ecran ecran-accueil">
+    <main class="panneau" aria-labelledby="titre-accueil">
+      <h1 id="titre-accueil">Musée des réussites de l'Humanité (2006-2046)</h1>
+      <p>
+        De retour de 2046, visitez un palais flottant au-dessus des nuages&nbsp;: un grand hall et
+        cinq salles qui retracent les grandes réussites humaines de 2006 à 2046, à parcourir
+        librement en vue subjective.
+      </p>
+
+      <!-- Affiché quand la page est ouverte directement depuis le disque (file://) -->
+      <div id="message-file" class="alerte" hidden>
+        <p>Le musée ne peut pas se charger quand la page est ouverte directement depuis le disque.</p>
+        <p>Dans le dossier du projet, lancez <code>python -m http.server 8000</code>,
+          puis ouvrez <code>http://localhost:8000</code> dans le navigateur.</p>
+      </div>
+
+      <!-- Affiché par JS sur téléphone / tablette sans souris -->
+      <p id="message-mobile" class="alerte" hidden>
+        La visite 3D se fait sur ordinateur, avec un clavier et une souris.
+        La version texte ci-dessous reste disponible.
+      </p>
+
+      <button id="btn-entrer" class="bouton" type="button">Entrer dans le musée</button>
+
+      <p class="lien-texte">
+        <a href="visite-texte.html">Visite en version texte</a>
+        (mêmes salles et mêmes œuvres, accessible au clavier et au lecteur d'écran)
+      </p>
+
+      <h2>Commandes</h2>
+      <!-- Liste remplie par js/ui.js (même liste que l'aide en visite et le menu pause) -->
+      <ul id="commandes-accueil" class="commandes"></ul>
+    </main>
+
+    <footer class="pied">
+      <nav aria-label="Informations légales">
+        <a href="mentions-legales.html">Mentions légales</a>
+        <a href="confidentialite.html">Politique de confidentialité</a>
+      </nav>
+    </footer>
+  </div>
+
+  <!-- ===================== Écran de chargement ===================== -->
+  <div id="chargement" class="ecran" hidden>
+    <section class="panneau" aria-labelledby="titre-chargement">
+      <h2 id="titre-chargement">Chargement du musée</h2>
+      <progress id="barre-chargement" max="100" value="0" aria-labelledby="titre-chargement"></progress>
+      <p id="pourcentage-chargement" class="pourcentage" aria-hidden="true">0 %</p>
+      <p id="statut-chargement" role="status"></p>
+      <button id="btn-commencer" class="bouton" type="button" hidden>Commencer la visite</button>
+      <p class="message-verrouillage" role="status"></p>
+    </section>
+  </div>
+
+  <!-- ===================== Voiles d'ambiance des salles (js/ambiance.js) ===================== -->
+  <!-- Un voile par époque : celui de la salle actuelle apparaît en fondu (body[data-theme]) -->
+  <div id="ambiance" aria-hidden="true">
+    <div class="voile voile-origines"></div>
+    <div class="voile voile-present"></div>
+    <div class="voile voile-futur"></div>
+  </div>
+
+  <!-- ===================== Interface pendant la visite ===================== -->
+  <div id="hud" hidden>
+    <div id="viseur" aria-hidden="true"></div>
+    <p id="invite" hidden><kbd>E</kbd> pour voir</p>
+    <!-- Nom de la salle, affiché brièvement quand on y entre -->
+    <p id="nom-salle" role="status"></p>
+
+    <aside id="aide" aria-labelledby="titre-aide">
+      <h2 id="titre-aide">Commandes <span class="discret">(<kbd>H</kbd> pour masquer)</span></h2>
+      <ul id="commandes-aide" class="commandes"></ul>
+    </aside>
+  </div>
+
+  <!-- ===================== Menu pause (Échap) ===================== -->
+  <div id="pause" class="ecran" role="dialog" aria-modal="true" aria-labelledby="titre-pause" hidden>
+    <div class="panneau">
+      <h2 id="titre-pause">Pause</h2>
+      <div class="boutons">
+        <button id="btn-reprendre" class="bouton" type="button">Reprendre</button>
+        <button id="btn-commandes" class="bouton bouton-secondaire" type="button"
+                aria-expanded="false" aria-controls="commandes-pause">Commandes</button>
+        <button id="btn-accueil" class="bouton bouton-secondaire" type="button">Retour à l'accueil</button>
+        <a class="bouton bouton-secondaire" href="visite-texte.html">Version texte de la visite</a>
+      </div>
+      <ul id="commandes-pause" class="commandes" hidden></ul>
+      <p class="message-verrouillage" role="status"></p>
+    </div>
+  </div>
+
+  <!-- ===================== Fiche d'une œuvre (E) ===================== -->
+  <div id="fiche" class="ecran ecran-fiche" hidden>
+    <article class="panneau" role="dialog" aria-labelledby="fiche-titre" tabindex="-1">
+      <h2 id="fiche-titre"></h2>
+      <p id="fiche-annee" class="fiche-annee"></p>
+      <p id="fiche-description"></p>
+      <p class="discret"><kbd>E</kbd> ou <kbd>Échap</kbd> pour fermer</p>
+    </article>
+  </div>
+</body>
+</html>
