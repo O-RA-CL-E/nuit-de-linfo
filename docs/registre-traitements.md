@@ -10,8 +10,8 @@ Dernière mise à jour : 4 décembre 2026.
 | Rubrique | Valeur |
 |---|---|
 | Organisme | Équipe « Les claude-o », projet étudiant non commercial de la Nuit de l'Info 2026, IUT du Littoral Côte d'Opale (Calais) |
-| Représentant | [À COMPLÉTER : nom et prénom du ou de la responsable] |
-| Contact | [À COMPLÉTER : adresse électronique de contact] |
+| Représentant | Kassim Hanzouli, pour l'équipe |
+| Contact | ethan.lafhaj@etu.univ-littoral.fr |
 | Délégué à la protection des données | Aucun (non obligatoire pour ce projet) |
 | Hébergement | Auto-hébergement par un membre de l'équipe : [À COMPLÉTER : nom et prénom de l'hébergeur], particulier, [À COMPLÉTER : ville de l'hébergeur], serveur personnel en France (connexion Orange), serveur web Caddy |
 
@@ -60,7 +60,7 @@ Dernière mise à jour : 4 décembre 2026.
 | Personnes concernées | Personnes qui écrivent à l'adresse de contact |
 | Données | Nom, adresse électronique, contenu du message, éventuellement IP et heures de visite fournies par la personne |
 | Destinataires | Membres de l'équipe chargés de répondre |
-| Transfert hors UE | [À COMPLÉTER : service de messagerie de l'adresse de contact et pays] |
+| Transfert hors UE | Possible. L'adresse de contact est une adresse étudiante de l'Université du Littoral Côte d'Opale, dont la messagerie est **Google Workspace** (enregistrement MX `smtp.google.com`, SPF `_spf.google.com`, vérifiés le 04/12/2026 avec `nslookup`), et non un serveur de l'université. Les messages peuvent donc être traités par Google hors de l'UE, notamment aux États-Unis ; l'encadrement (contrat université–Google, clauses types ou Data Privacy Framework) est à vérifier auprès de l'université |
 | Durée de conservation | Le temps de traiter la demande, puis suppression |
 
 ## Stockage sur l'appareil exempté de consentement (art. 82)
