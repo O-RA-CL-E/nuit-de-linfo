@@ -11,6 +11,7 @@ import { deplacer, appliquerGravite, reinitialiserPhysique } from './collisions.
 import { chargerOeuvres, oeuvreRegardee } from './oeuvres.js';
 import { preparerSalles, mettreAJourAmbiance, reinitialiserAmbiance } from './ambiance.js';
 import * as ui from './ui.js';
+import { initPingu } from './pingu.js';
 
 // Niveaux à charger et point de départ.
 // README_INTEGRATION.md : « Le visiteur commence dehors » (SPAWN_EXTERIEUR, sur la place d'arrivée).
@@ -31,6 +32,10 @@ ui.initUI({
   reprendre: capturerSouris,
   retourAccueil,
 });
+
+// Initialisation du mini-jeu KPS sur l'écran d'accueil :
+// quand Pingu a collecté les touches et saute sur #btn-entrer, il lance entrer()
+initPingu(entrer);
 
 // Sans souris (téléphone, tablette tactile) : la visite n'est pas proposée
 if (!window.matchMedia('(any-pointer: fine)').matches) {
