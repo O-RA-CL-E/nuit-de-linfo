@@ -2,13 +2,16 @@
 // main.js — point d'entrée : états de l'application et boucle de rendu
 //
 //   accueil → chargement → pret → visite ⇄ pause
-//                                   visite ⇄ fiche
+//                                   visite ⇄ fiche → cyber (Cyber Escape Challenge)
+//   accueil ⇄ cyber (lien index.html#cyber, depuis la version texte)
 // =============================================================
 
 import { renderer, scene, camera, prechargerNiveaux, charger, porteAtteinte } from './scene.js';
 import { controls, calculerDeplacement, relacherTouches } from './controles.js';
 import { deplacer, appliquerGravite, reinitialiserPhysique } from './collisions.js';
-import { chargerOeuvres, oeuvreRegardee } from './oeuvres.js';
+import { chargerOeuvres, oeuvreRegardee, cadreDuDefi } from './oeuvres.js';
+import { initCyber, ouvrirCyber, fermerCyber, defiResolu, quandResolu } from './cyber.js';
+import { preparerSignal, mettreAJourSignal, arreterSignal } from './signal.js';
 import { preparerSalles, mettreAJourAmbiance, reinitialiserAmbiance } from './ambiance.js';
 import * as ui from './ui.js';
 
@@ -18,10 +21,12 @@ import * as ui from './ui.js';
 const NIVEAUX = ['exterieur', 'interieur'];
 const DEPART = { niveau: 'exterieur', spawn: 'SPAWN_EXTERIEUR' };
 
-let etat = 'accueil';        // 'accueil' | 'chargement' | 'pret' | 'visite' | 'pause' | 'fiche'
+let etat = 'accueil';        // 'accueil' | 'chargement' | 'pret' | 'visite' | 'pause' | 'fiche' | 'cyber'
 let modelesCharges = false;
 let portesArmees = true;     // évite de repasser un portail en boucle juste après une téléportation
 let oeuvreVisee = null;      // œuvre au centre de l'écran (ou null)
+let oeuvreOuverte = null;    // œuvre dont la fiche est ouverte
+let origineCyber = null;     // 'visite' ou 'accueil' : où revenir en quittant le défi
 
 document.body.prepend(renderer.domElement);
 
@@ -31,6 +36,15 @@ ui.initUI({
   reprendre: capturerSouris,
   retourAccueil,
 });
+
+initCyber({ surFermeture: quitterCyber });
+quandResolu(arreterSignal);
+
+// Lien direct vers le défi (version texte, ou pour le jury) : index.html#cyber
+if (location.hash === '#cyber') {
+  history.replaceState(null, '', location.pathname);
+  lancerCyber('accueil');
+}
 
 // Sans souris (téléphone, tablette tactile) : la visite n'est pas proposée
 if (!window.matchMedia('(any-pointer: fine)').matches) {
@@ -70,6 +84,7 @@ async function entrer() {
   }
   try {
     await chargerOeuvres();
+    preparerSignal(cadreDuDefi('cyber'), defiResolu());   // le tableau du défi « bugue »
   } catch (erreur) {
     console.error('Œuvres non chargées :', erreur);
   }
@@ -117,9 +132,11 @@ document.addEventListener('pointerlockerror', echecCapture);
 // Souris capturée : la visite (re)commence
 controls.addEventListener('lock', () => {
   etat = 'visite';
+  controls.enabled = true;
   ui.messageVerrouillage('');
   ui.cacherChargement();
   ui.cacherPause();
+  fermerCyber();
   ui.montrerHUD(true);
 });
 
@@ -128,6 +145,7 @@ controls.addEventListener('lock', () => {
 // ouverte, Échap la ferme donc et ouvre la pause.
 controls.addEventListener('unlock', () => {
   relacherTouches();
+  if (etat === 'cyber') return;   // libération voulue : il faut la souris pour le défi
   if (etat === 'fiche') fermerFiche();
   if (etat === 'visite') {
     etat = 'pause';
@@ -141,6 +159,7 @@ controls.addEventListener('unlock', () => {
 
 function ouvrirFiche(oeuvre) {
   etat = 'fiche';
+  oeuvreOuverte = oeuvre;
   controls.enabled = false;   // la souris ne fait plus tourner la vue
   relacherTouches();
   ui.montrerInvite(false);
@@ -148,10 +167,54 @@ function ouvrirFiche(oeuvre) {
 }
 
 function fermerFiche() {
+  oeuvreOuverte = null;
   ui.fermerFiche();
   controls.enabled = true;
   etat = 'visite';
   oeuvreVisee = null;   // l'invite « E pour voir » sera réaffichée à l'image suivante
+}
+
+// ---------- Cyber Escape Challenge ----------
+
+// Depuis la fiche de l'œuvre du défi (Entrée), ou depuis l'accueil (#cyber)
+function lancerCyber(origine) {
+  origineCyber = origine;
+  if (origine === 'visite') {
+    oeuvreOuverte = null;
+    ui.fermerFiche();
+    ui.montrerHUD(false);
+  }
+  etat = 'cyber';
+  ouvrirCyber(origine === 'accueil' ? 'Retour à l’accueil' : 'Retour au musée');
+  // Il faut la souris pour cliquer et taper : on la libère (l'événement unlock ne met pas en pause)
+  if (document.pointerLockElement) document.exitPointerLock();
+}
+
+// raison : 'bouton' (clic sur « Retour au musée ») ou 'echap'
+function quitterCyber(raison) {
+  if (origineCyber === 'accueil') {
+    fermerCyber();
+    etat = 'accueil';
+    ui.montrerAccueil();
+    return;
+  }
+  if (raison === 'bouton') {
+    // Le clic autorise la capture de la souris : on reprend la visite (événement lock)
+    capturerSouris();
+    // Si le navigateur refuse (trop tôt après la libération), on passe par la pause
+    setTimeout(() => {
+      if (etat === 'cyber') allerEnPause();
+    }, 400);
+  } else {
+    allerEnPause();
+  }
+}
+
+function allerEnPause() {
+  fermerCyber();
+  etat = 'pause';
+  ui.montrerHUD(false);
+  ui.montrerPause();
 }
 
 // ---------- Touches d'action (le déplacement est dans controles.js) ----------
@@ -161,6 +224,17 @@ window.addEventListener('keydown', (event) => {
 
   if (event.code === 'KeyH' && (etat === 'visite' || etat === 'fiche')) {
     ui.basculerAide();
+  }
+
+  if (etat === 'cyber') {
+    if (event.code === 'Escape') quitterCyber('echap');
+    return;   // on tape une réponse : aucune autre touche d'action
+  }
+
+  if ((event.code === 'Enter' || event.code === 'NumpadEnter')
+      && etat === 'fiche' && oeuvreOuverte && oeuvreOuverte.defi === 'cyber' && !defiResolu()) {
+    lancerCyber('visite');
+    return;
   }
 
   if (event.code === 'KeyE') {
@@ -199,6 +273,8 @@ renderer.setAnimationLoop((temps) => {
 
   // Rien à dessiner avant le chargement, ni derrière l'accueil (opaque) : on économise la carte graphique
   if (!modelesCharges || etat === 'accueil') return;
+
+  mettreAJourSignal(temps / 1000);
 
   if (etat === 'visite') {
     deplacer(calculerDeplacement(dt));
