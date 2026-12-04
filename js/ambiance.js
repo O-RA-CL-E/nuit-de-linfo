@@ -315,6 +315,7 @@ export function mettreAJourAmbiance(dt, position) {
   if (monde.nom === 'interieur' && scene.fog) {
     scene.fog.color.lerp(couleur.setHex(reglage.brouillard), k);
   }
+  return zoneActuelle?.id ?? null;
 }
 
 function changerZone(zone) {

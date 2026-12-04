@@ -15,6 +15,8 @@ const COMMANDES = [
   { touches: ['Maj'], action: 'Courir (en maintenant la touche)' },
   { touches: ['E'], action: 'Voir la fiche d’une œuvre regardée de près' },
   { touches: ['H'], action: 'Afficher ou masquer l’aide' },
+  { touches: ['F'], action: 'Demander une description courte à Fluxy' },
+  { touches: ['G'], action: 'Ouvrir les réglages et l’itinéraire de Fluxy' },
   { touches: ['Échap'], action: 'Pause (libère la souris)' },
 ];
 

@@ -8,6 +8,7 @@
   <!-- Icône vide : évite que le navigateur demande /favicon.ico -->
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/fluxy.css">
 
   <!-- Page ouverte par double-clic (file://) : le navigateur bloque alors les modules JS
        et le chargement des modèles. Script classique (pas un module) pour qu'il s'exécute quand même. -->
@@ -105,6 +106,19 @@
     <!-- Nom de la salle, affiché brièvement quand on y entre -->
     <p id="nom-salle" role="status"></p>
 
+    <aside class="fluxy-hud" aria-label="Fluxy, guide du musée">
+      <div id="fluxy-badge" class="fluxy-entete">
+        <span class="fluxy-visage" aria-hidden="true"></span>
+        <span>Fluxy <small>· <kbd>G</kbd> Guide</small></span>
+      </div>
+      <div class="fluxy-annonce" role="status" aria-atomic="true">
+        <div id="fluxy-bulle" hidden>
+          <strong id="fluxy-titre"></strong>
+          <p id="fluxy-texte"></p>
+        </div>
+      </div>
+    </aside>
+
     <aside id="aide" aria-labelledby="titre-aide">
       <h2 id="titre-aide">Commandes <span class="discret">(<kbd>H</kbd> pour masquer)</span></h2>
       <ul id="commandes-aide" class="commandes"></ul>
@@ -123,6 +137,22 @@
         <a class="bouton bouton-secondaire" href="visite-texte.html">Version texte de la visite</a>
       </div>
       <ul id="commandes-pause" class="commandes" hidden></ul>
+      <details id="fluxy-reglages" class="fluxy-reglages">
+        <summary><span class="fluxy-visage" aria-hidden="true"></span> Fluxy, guide du musée</summary>
+        <label for="fluxy-mode">Fréquence de Fluxy</label>
+        <select id="fluxy-mode">
+          <option value="normal">Normale</option>
+          <option value="bavard">Bavarde</option>
+          <option value="silence">Silencieuse</option>
+        </select>
+        <label class="fluxy-reduction"><input id="fluxy-reduire" type="checkbox"> Réduire Fluxy</label>
+        <p id="fluxy-objets"></p>
+        <div class="boutons">
+          <button id="fluxy-demander" class="bouton bouton-secondaire" type="button" disabled>Décrire cette œuvre</button>
+          <button id="fluxy-plan" class="bouton bouton-secondaire" type="button">Itinéraire vers le présent</button>
+        </div>
+        <p id="fluxy-reponse" role="status"></p>
+      </details>
       <p class="message-verrouillage" role="status"></p>
     </div>
   </div>

@@ -10,6 +10,7 @@ import { controls, calculerDeplacement, relacherTouches } from './controles.js';
 import { deplacer, appliquerGravite, reinitialiserPhysique } from './collisions.js';
 import { chargerOeuvres, oeuvreRegardee } from './oeuvres.js';
 import { preparerSalles, mettreAJourAmbiance, reinitialiserAmbiance } from './ambiance.js';
+import { creerFluxy } from './fluxy.js';
 import * as ui from './ui.js';
 
 // Niveaux à charger et point de départ.
@@ -22,6 +23,8 @@ let etat = 'accueil';        // 'accueil' | 'chargement' | 'pret' | 'visite' | '
 let modelesCharges = false;
 let portesArmees = true;     // évite de repasser un portail en boucle juste après une téléportation
 let oeuvreVisee = null;      // œuvre au centre de l'écran (ou null)
+let ouvrirReglagesFluxy = false;
+const fluxy = creerFluxy();
 
 document.body.prepend(renderer.domElement);
 
@@ -86,6 +89,8 @@ function placerAuDepart() {
   reinitialiserPhysique();
   reinitialiserAmbiance();
   portesArmees = true;
+  oeuvreVisee = null;
+  fluxy.reinitialiserVisite();
 }
 
 function retourAccueil() {
@@ -134,7 +139,13 @@ controls.addEventListener('unlock', () => {
     oeuvreVisee = null;
     ui.montrerHUD(false);
     ui.montrerPause();
+    if (ouvrirReglagesFluxy) {
+      const reglages = document.getElementById('fluxy-reglages');
+      reglages.open = true;
+      reglages.querySelector('summary').focus();
+    }
   }
+  ouvrirReglagesFluxy = false;
 });
 
 // ---------- Fiche d'une œuvre ----------
@@ -157,7 +168,13 @@ function fermerFiche() {
 // ---------- Touches d'action (le déplacement est dans controles.js) ----------
 
 window.addEventListener('keydown', (event) => {
-  if (event.repeat) return;
+  if (event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;
+
+  if (etat === 'visite' && event.code === 'KeyF') fluxy.decrire();
+  if (etat === 'visite' && event.code === 'KeyG') {
+    ouvrirReglagesFluxy = true;
+    controls.unlock();
+  }
 
   if (event.code === 'KeyH' && (etat === 'visite' || etat === 'fiche')) {
     ui.basculerAide();
@@ -188,6 +205,7 @@ function verifierPortes() {
   reinitialiserPhysique();
   oeuvreVisee = null;
   ui.montrerInvite(false);
+  fluxy.effacerRegard();
 }
 
 let tempsPrecedent = performance.now();
@@ -204,9 +222,10 @@ renderer.setAnimationLoop((temps) => {
     deplacer(calculerDeplacement(dt));
     appliquerGravite(dt);
     verifierPortes();
-    mettreAJourAmbiance(dt, camera.position);
+    fluxy.changerSalle(mettreAJourAmbiance(dt, camera.position));
 
     const oeuvre = oeuvreRegardee();
+    fluxy.suivreRegard(oeuvre, temps);
     if (oeuvre !== oeuvreVisee) {
       oeuvreVisee = oeuvre;
       ui.montrerInvite(oeuvre !== null);
