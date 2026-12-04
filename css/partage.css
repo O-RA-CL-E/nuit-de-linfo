@@ -1,0 +1,77 @@
+/* =============================================================
+   partage.css — boutons de partage sans traceur (js/partage.js)
+   Fichier séparé de style.css : réutilise seulement ses variables
+   (--or, --texte, --focus…). Aucune police ni image externe.
+   ============================================================= */
+
+/* Conteneur vide (JS absent, page ouverte en file://) : on ne l'affiche pas */
+.partage:empty {
+  display: none;
+}
+
+.partage {
+  margin: 0 0 1rem;
+}
+
+.partage-titre {
+  margin: 0 0 0.5rem;
+  color: var(--texte-discret);
+  font-family: var(--police-titre);
+  font-weight: bold;
+}
+
+.partage-liste {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Liens et boutons : même apparence, cible d'au moins 44 px de haut */
+.partage-bouton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  padding: 0.4rem 0.75rem;
+  border: 2px solid var(--or);
+  background: transparent;
+  color: var(--texte);
+  font-family: var(--police-texte);
+  font-size: 0.95rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.partage-bouton:hover {
+  background: rgba(232, 194, 90, 0.15);
+  color: var(--texte);
+}
+
+/* Focus clavier bien visible (en plus de la règle générale de style.css) */
+.partage-bouton:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+  background: rgba(127, 212, 255, 0.15);
+}
+
+.partage-icone {
+  flex-shrink: 0;
+}
+
+/* Message « Lien copié » : la place est réservée pour que la page ne saute pas */
+.partage-statut {
+  min-height: 1.5em;
+  margin: 0.5rem 0 0;
+  color: var(--or-clair);
+  overflow-wrap: anywhere;   /* adresse longue affichée si la copie échoue */
+}
+
+/* Mode contraste élevé de Windows : les bordures restent visibles */
+@media (forced-colors: active) {
+  .partage-bouton {
+    border-color: ButtonText;
+  }
+}

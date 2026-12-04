@@ -8,6 +8,9 @@
   <!-- Icône vide : évite que le navigateur demande /favicon.ico -->
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="css/style.css">
+  <!-- Défi « Conforme by design » : partage sans traceur (pas de pré-résolution DNS des liens) -->
+  <meta http-equiv="x-dns-prefetch-control" content="off">
+  <link rel="stylesheet" href="css/partage.css">
 
   <!-- Page ouverte par double-clic (file://) : le navigateur bloque alors les modules JS
        et le chargement des modèles. Script classique (pas un module) pour qu'il s'exécute quand même. -->
@@ -31,6 +34,7 @@
     }
   </script>
   <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/partage.js"></script>
 </head>
 <body>
   <!-- Le canvas 3D est ajouté au début du body par js/main.js -->
@@ -44,6 +48,8 @@
         cinq salles qui retracent les grandes réussites humaines de 2006 à 2046, à parcourir
         librement en vue subjective.
       </p>
+      <!-- Partage sans traceur, rempli par js/partage.js -->
+      <div class="partage" data-partage="accueil"></div>
 
       <!-- Affiché quand la page est ouverte directement depuis le disque (file://) -->
       <div id="message-file" class="alerte" hidden>
@@ -123,6 +129,8 @@
         <a class="bouton bouton-secondaire" href="visite-texte.html">Version texte de la visite</a>
       </div>
       <ul id="commandes-pause" class="commandes" hidden></ul>
+      <!-- Partage sans traceur, rempli par js/partage.js -->
+      <div class="partage" data-partage="pause"></div>
       <p class="message-verrouillage" role="status"></p>
     </div>
   </div>
