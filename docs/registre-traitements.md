@@ -13,7 +13,7 @@ Dernière mise à jour : 4 décembre 2026.
 | Représentant | Kassim Hanzouli, pour l'équipe |
 | Contact | ethan.lafhaj@etu.univ-littoral.fr |
 | Délégué à la protection des données | Aucun (non obligatoire pour ce projet) |
-| Hébergement | Auto-hébergement par un membre de l'équipe : [À COMPLÉTER : nom et prénom de l'hébergeur], particulier, [À COMPLÉTER : ville de l'hébergeur], serveur personnel en France (connexion Orange), serveur web Caddy |
+| Hébergement | Auto-hébergement par un membre de l'équipe : Ethan Lafhaj, particulier, Marquise, serveur personnel en France (connexion Orange), serveur web Caddy |
 
 ## Prestataires techniques
 
