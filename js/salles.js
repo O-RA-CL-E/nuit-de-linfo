@@ -12,7 +12,7 @@
 // ---------- Quelle salle du modèle appartient à quelle époque ----------
 // Les clés sont les userData.id des objets SALLE_* du fichier interieur.glb.
 // En entrant dans le grand hall (dos à la sortie) :
-//   - à DROITE : S5, puis S4 par le passage P45   → « Aux origines »
+//   - à DROITE : S5, puis S4 par le passage P45   → « Les années de rupture »
 //   - au MILIEU, au fond : S3 (derrière la grande toile du hall,
 //     accessible par S2 ou S4)                     → « Le présent »
 //   - à GAUCHE : S1, puis S2 par le passage P12    → « Le futur »
@@ -50,10 +50,10 @@ export const EPOQUES = {
 
   // ----- Salle de droite : chaude, saturée, web 2.0 -----
   origines: {
-    nom: 'Aux origines (jusqu’à 2006)',
-    enseigne: 'AUX ORIGINES · JUSQU’À 2006',     // texte au-dessus des portes
+    nom: 'Les années de rupture (2006-2023)',
+    enseigne: 'ANNÉES DE RUPTURE · 2006-2023',     // texte au-dessus des portes
     emplacement: 'À droite en entrant dans le grand hall (salles 5 et 4 du plan).',
-    presentation: 'De l’imprimerie aux premiers pas sur la Lune : les inventions et découvertes qui ont préparé l’explosion d’Internet de 2006.',
+    presentation: 'De 2006 à 2023, le smartphone, la blockchain et les fusées réutilisables transforment notre quotidien et l’accès à l’espace. La science franchit aussi des caps historiques : boson de Higgs, ciseaux génétiques CRISPR, première image d’un trou noir, vaccins à ARN messager et télescope James Webb.',
     lampe: { couleur: 0xffa040, intensite: 90, portee: 45 },   // lampe du plafond de chaque salle
     ambiance: { ciel: 0xffc27a, sol: 0x5a2208, intensite: 1.05, brouillard: 0x2a1608 },
     tapis: { couleur: 0xffb070, garderTexture: true },
