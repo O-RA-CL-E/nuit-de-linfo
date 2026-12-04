@@ -28,8 +28,9 @@
       <li>Le serveur tient un journal technique des visites, avec une adresse IP tronquée dès l'écriture,
         conservé 30 jours&nbsp;; il sert aussi à calculer des statistiques de fréquentation agrégées,
         conservées 750 jours au plus (moins de 25 mois).</li>
-      <li>Seul le Cyber Escape Challenge enregistre quelque chose dans votre navigateur&nbsp;: votre progression,
-        quand vous lancez le défi, pendant 30 jours au plus. Vous pouvez l'effacer à tout moment.</li>
+      <li>Deux choses seulement peuvent être enregistrées dans votre navigateur, et jamais envoyées&nbsp;: votre
+        progression dans le Cyber Escape Challenge (30 jours au plus, effaçable à tout moment) et les réglages de
+        Fluxy, le guide du musée, si vous les modifiez.</li>
       <li>Les boutons de partage sont de simples liens&nbsp;: aucun réseau social n'est contacté tant que vous ne cliquez pas.</li>
     </ul>
 
@@ -111,8 +112,9 @@
     <h2>Cookies et stockage dans votre navigateur</h2>
     <p>
       <strong>Le site ne dépose aucun cookie.</strong> Il n'utilise ni sessionStorage, ni IndexedDB, ni cache
-      applicatif, ni « service worker ». Un seul élément peut être enregistré dans votre navigateur&nbsp;: la
-      sauvegarde du Cyber Escape Challenge, décrite ci-dessous, et seulement si vous lancez ce défi.
+      applicatif, ni « service worker ». Deux éléments seulement peuvent être enregistrés dans votre
+      navigateur, décrits ci-dessous&nbsp;: la sauvegarde du Cyber Escape Challenge, si vous lancez ce défi, et
+      les réglages de Fluxy, si vous les modifiez.
     </p>
     <p>
       Votre navigateur peut aussi garder une copie des fichiers du site dans son cache habituel pour les afficher
@@ -139,6 +141,20 @@
       <li><strong>Effacement</strong>&nbsp;: à tout moment avec le bouton <strong>« Effacer ma progression »</strong>
         dans le défi, ou depuis les réglages de votre navigateur (« Effacer les données du site » pour
         claude-o.viewdns.net). En navigation privée, elle disparaît à la fermeture de la fenêtre.</li>
+    </ul>
+
+    <h2>Réglages de Fluxy, le guide du musée</h2>
+    <ul>
+      <li><strong>Finalité</strong>&nbsp;: retenir la fréquence choisie pour Fluxy (normale, bavarde, silencieuse)
+        et s'il est réduit, pour ne pas vous les redemander à chaque visite.</li>
+      <li><strong>Où</strong>&nbsp;: dans le stockage local de votre navigateur (localStorage), sous la clé
+        <code>musee2046.fluxy.v1</code>. Ces réglages <strong>ne sont jamais envoyés</strong> à notre serveur.</li>
+      <li><strong>Données</strong>&nbsp;: ces deux réglages, rien d'autre (ni œuvres regardées, ni parcours).</li>
+      <li><strong>Quand c'est écrit</strong>&nbsp;: seulement quand vous changez un réglage dans le menu Pause.</li>
+      <li><strong>Base</strong>&nbsp;: préférence d'affichage demandée par vous, strictement nécessaire à ce
+        service&nbsp;: exemptée de consentement (loi Informatique et Libertés, article 82).</li>
+      <li><strong>Effacement</strong>&nbsp;: depuis les réglages de votre navigateur (« Effacer les données du site »
+        pour claude-o.viewdns.net)&nbsp;; Fluxy reprend alors ses réglages par défaut.</li>
     </ul>
 
     <h2>Boutons de partage</h2>

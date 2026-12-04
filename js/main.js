@@ -235,6 +235,11 @@ function allerEnPause() {
 
 // ---------- Touches d'action (le déplacement est dans controles.js) ----------
 
+// Défi mascotte : toute action du visiteur remet à zéro le compteur d'inactivité de Fluxy
+for (const type of ['keydown', 'mousemove', 'mousedown', 'wheel']) {
+  window.addEventListener(type, () => fluxy.noterActivite(), { passive: true });
+}
+
 window.addEventListener('keydown', (event) => {
   if (event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;
 
@@ -264,6 +269,8 @@ window.addEventListener('keydown', (event) => {
       fermerFiche();
     } else if (etat === 'visite' && oeuvreVisee !== null) {
       ouvrirFiche(oeuvreVisee);
+    } else if (etat === 'visite') {
+      fluxy.signalerErreur('rienAOuvrir');
     }
   }
 });
@@ -300,7 +307,12 @@ renderer.setAnimationLoop((temps) => {
   mettreAJourSignal(temps / 1000);
 
   if (etat === 'visite') {
-    deplacer(calculerDeplacement(dt));
+    const deplacement = calculerDeplacement(dt);
+    const avantX = camera.position.x, avantZ = camera.position.z;
+    deplacer(deplacement);
+    fluxy.suivreBlocage(deplacement.lengthSq() > 0,
+      Math.hypot(camera.position.x - avantX, camera.position.z - avantZ) > deplacement.length() * 0.15, temps);
+    fluxy.verifierInactivite(temps);
     appliquerGravite(dt);
     verifierPortes();
     fluxy.changerSalle(mettreAJourAmbiance(dt, camera.position));

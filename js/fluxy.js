@@ -3,6 +3,15 @@ import { EPOQUE_PAR_SALLE } from './salles.js';
 const CLE_REGLAGES = 'musee2046.fluxy.v1';
 const MODES = ['normal', 'bavard', 'silence'];
 const DELAI_REGARD = 650;
+// Défi mascotte : délais avant que Fluxy réagisse à l'inactivité ou à un blocage (ms)
+const DELAI_INACTIVITE = { normal: 30000, bavard: 20000 };
+const DELAI_BLOCAGE = 2500;
+const MESSAGES_AIDE = {
+  inactif: ['Tu es toujours là ?', 'Approche-toi d’un tableau et regarde-le : je te le présente. E ouvre sa fiche, G affiche l’itinéraire vers le présent.'],
+  rienAOuvrir: ['Rien à ouvrir ici', 'La touche E marche quand tu es tout près d’un tableau et que tu le regardes : l’invite « E » apparaît alors en bas de l’écran.'],
+  rienADecrire: ['Aucune œuvre en vue', 'Place-toi devant un tableau puis appuie sur F : je t’en fais un résumé.'],
+  bloque: ['On dirait que tu es bloqué', 'Un mur ou un obstacle t’arrête. Tourne avec la souris, recule (S) ou saute (Espace). Les portails sont signalés par les enseignes.'],
+};
 const ITINERAIRE = 'Depuis le hall, face à la grande frise, prends la porte de gauche. Traverse les deux salles du futur, puis suis l’enseigne « Le présent ». Tu peux aussi y accéder par les deux salles des origines, à droite.';
 
 const messagesSalle = {
@@ -41,6 +50,10 @@ export function creerFluxy() {
   let affichee = false;
   let automatique = null;
   let minuterie;
+  let derniereActivite = performance.now();
+  let alerteInactivite = false;
+  let debutBlocage = null;
+  let alerteBlocage = false;
 
   mode.value = reglages.mode;
   reduction.checked = reglages.reduced;
@@ -140,7 +153,9 @@ export function creerFluxy() {
       }
     },
     decrire() {
-      if (oeuvre && !reglages.reduced) {
+      if (!oeuvre) {
+        this.signalerErreur('rienADecrire');
+      } else if (!reglages.reduced) {
         affichee = true;
         messageTemporaire([oeuvre.titre, descriptionCourte()], 9500);
       }
@@ -152,11 +167,42 @@ export function creerFluxy() {
       interrompreMessage();
       actualiserCommandes();
     },
+    // Défi mascotte — situations déclenchantes : inactivité, action impossible, blocage contre un obstacle
+    noterActivite(maintenant = performance.now()) {
+      derniereActivite = maintenant;
+      if (alerteInactivite && automatique === MESSAGES_AIDE.inactif) interrompreMessage();
+      alerteInactivite = false;
+    },
+    verifierInactivite(maintenant) {
+      if (alerteInactivite || reglages.reduced || reglages.mode === 'silence') return;
+      if (maintenant - derniereActivite >= DELAI_INACTIVITE[reglages.mode]) {
+        alerteInactivite = true;
+        messageTemporaire(MESSAGES_AIDE.inactif, 12000, true);
+      }
+    },
+    signalerErreur(type) {
+      // Réponse à une action du visiteur : affichée même en mode silencieux, mais pas si Fluxy est réduit
+      if (reglages.reduced || !MESSAGES_AIDE[type]) return;
+      messageTemporaire(MESSAGES_AIDE[type], 8000);
+    },
+    suivreBlocage(veutAvancer, aBouge, maintenant) {
+      if (!veutAvancer || aBouge) {
+        debutBlocage = null;
+        if (aBouge) alerteBlocage = false;
+        return;
+      }
+      debutBlocage ??= maintenant;
+      if (!alerteBlocage && maintenant - debutBlocage >= DELAI_BLOCAGE && !reglages.reduced) {
+        alerteBlocage = true;
+        messageTemporaire(MESSAGES_AIDE.bloque, 9000);
+      }
+    },
     reinitialiserVisite() {
       salle = null;
       sallesVisitees.clear();
       messagesVus.clear();
       this.effacerRegard();
+      this.noterActivite();
     },
   };
 }
