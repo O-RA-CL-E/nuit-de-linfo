@@ -3,6 +3,8 @@
 // accueil, chargement, HUD (viseur, invite, aide), pause, fiche
 // =============================================================
 
+import { defiResolu } from './cyber.js';
+
 const $ = (id) => document.getElementById(id);
 
 // Liste unique des commandes, affichée à 3 endroits :
@@ -168,6 +170,10 @@ export function ouvrirFiche(oeuvre) {
   $('fiche-titre').dataset.texte = oeuvre.titre ?? 'Sans titre';
   $('fiche-annee').textContent = oeuvre['année'] ?? '';
   $('fiche-description').textContent = oeuvre.description ?? '';
+  // Œuvre qui porte le Cyber Escape Challenge : alerte (ou message de réussite)
+  const defi = oeuvre.defi === 'cyber';
+  $('fiche-defi').hidden = !defi || defiResolu();
+  $('fiche-defi-resolu').hidden = !defi || !defiResolu();
   $('fiche').hidden = false;
   // Le focus sur la fiche la fait lire par les lecteurs d'écran
   $('fiche').querySelector('[role="dialog"]').focus();
